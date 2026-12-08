@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-091259-2438-OEISA391810HannaCommentC2",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, use the formal Laurent expansion at $x=0$ and define\n$$\nS_n(x)=\\sum_{j\\in\\mathbb Z}x^j(1-x^j)^{n+j},\\qquad T(n,k)=[x^{-k}]S_n(x).\n$$\nProve COMMENT (C.2).\n$$\nT(n,1)=1\\qquad\\text{for every integer }n\\ge1.\n$$",
+          "title": "Hanna’s OEIS A391810 conjecture (C.2) on the coefficient of x⁻¹",
+          "value": "The identity determines the coefficient of the first negative power in every row and identifies which summand supplies it."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，取 $x=0$ 处的形式 Laurent 展开，并定义\n$$\nS_n(x)=\\sum_{j\\in\\mathbb Z}x^j(1-x^j)^{n+j},\\qquad T(n,k)=[x^{-k}]S_n(x).\n$$\n证明评论栏中的 (C.2)。\n$$\nT(n,1)=1\\qquad(n\\in\\mathbb Z,\\ n\\ge1).\n$$",
+          "title": "Hanna 的 OEIS A391810 猜想 (C.2) 关于 x⁻¹ 的系数",
+          "value": "该恒等式确定每行首个负幂的系数，并指出该系数来自双边和中的哪一项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A391810, revision 39 (3 February 2026), COMMENT (C.2). The NAME, row-index COMMENT and FORMULA (1) specify the bilateral sum and inclusive row bound.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed COMMENT (C.2). Haobo Ma and Wenlin Zhang give a complete written proof in version 4, Lemma 1 and Corollary 2 (doi:10.5281/zenodo.23885969). TrureTuring’s divisor_formula states the exact coefficient identity for all positive rows. The accompanying Lean proof adapts the summand-order and polynomial-evaluation lemmas from HannaLaurentRowSums and isolates the sole contributing outer index, j = −1.",
+        "revision": "87ddebf85a17618c954785cbbb1851e5799c9124",
+        "sha256": "5eb962a3ae35b6e15ca0e937287420ae6c3288efc9c1a2474b0ed24ba3348dd2"
+      },
+      "state": "preparing",
+      "target_digest": "d7dac3840cf58516136f7d7dbeeddc67797f36551397fe38ee8e8e6c4a127450"
+    }
+  }
 }
