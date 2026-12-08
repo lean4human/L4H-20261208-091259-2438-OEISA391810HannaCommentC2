@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Row n = 1 lies in the statement and its endpoint is k = 1. The j = 0 term vanishes. At j = −(n+1) the summand is −(1 − x^(n+1))⁻¹ and its nonpositive part is the constant −1.",
+      "clause": "bilateral-summand",
+      "conclusion": "The coefficient of x⁻¹ is 1 in every row n ≥ 1.",
+      "definitions": "HahnSeries.single j 1 is x to the integer power j. The coefficientwise finsum runs over every integer j and selects exponent −k.",
+      "dependencies": "The exponent is (n : ℤ) + j, so the Laurent field inverse is used for negative exponents.",
+      "hypotheses": "The row index ranges over all positive integers. Expansion at zero is formal and uses integer powers in the rational Laurent field.",
+      "nonvacuity": "The first printed row is [−1, 1]. The j = −1 term has coefficient one at x⁻¹ for every positive row.",
+      "quantifiers": "All integer outer indices occur for each positive row.",
+      "scope_and_credit": "Paul D. Hanna posed C.2 in the OEIS entry. The author line is dated 21 December 2025 and the audited source revision is 39 of 3 February 2026. Haobo Ma and Wenlin Zhang prove the identity in version 4, Corollary 2, via Lemma 1. The pinned TrureTuring divisor_formula has the same C.2 conjunct.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Row n = 1 lies in the statement and its endpoint is k = 1. The j = 0 term vanishes. At j = −(n+1) the summand is −(1 − x^(n+1))⁻¹ and its nonpositive part is the constant −1.",
+      "clause": "laurent-coefficient",
+      "conclusion": "The coefficient of x⁻¹ is 1 in every row n ≥ 1.",
+      "definitions": "HahnSeries.single j 1 is x to the integer power j. The coefficientwise finsum runs over every integer j and selects exponent −k.",
+      "dependencies": "The lowest exponent is j for j > 0 and h(h − n − 1) for j = −h < 0. Both tails tend to positive infinity, giving a uniform lower support bound and finite contributions at every degree.",
+      "hypotheses": "The row index ranges over all positive integers. Expansion at zero is formal and uses integer powers in the rational Laurent field.",
+      "nonvacuity": "The first printed row is [−1, 1]. The j = −1 term has coefficient one at x⁻¹ for every positive row.",
+      "quantifiers": "The coefficient definition applies to each natural column k, at integer degree −k.",
+      "scope_and_credit": "Paul D. Hanna posed C.2 in the OEIS entry. The author line is dated 21 December 2025 and the audited source revision is 39 of 3 February 2026. Haobo Ma and Wenlin Zhang prove the identity in version 4, Corollary 2, via Lemma 1. The pinned TrureTuring divisor_formula has the same C.2 conjunct.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Row n = 1 lies in the statement and its endpoint is k = 1. The j = 0 term vanishes. At j = −(n+1) the summand is −(1 − x^(n+1))⁻¹ and its nonpositive part is the constant −1.",
+      "clause": "hanna-comment-c2",
+      "conclusion": "The coefficient of x⁻¹ is 1 in every row n ≥ 1.",
+      "definitions": "HahnSeries.single j 1 is x to the integer power j. The coefficientwise finsum runs over every integer j and selects exponent −k.",
+      "dependencies": "Since the published bound floor((n+1)/2)^2 is at least 1, this column belongs to every row.",
+      "hypotheses": "The row index ranges over all positive integers. Expansion at zero is formal and uses integer powers in the rational Laurent field.",
+      "nonvacuity": "The first printed row is [−1, 1]. The j = −1 term has coefficient one at x⁻¹ for every positive row.",
+      "quantifiers": "The statement uses all natural n with 1 ≤ n, in bijection with the positive integers.",
+      "scope_and_credit": "Paul D. Hanna posed C.2 in the OEIS entry. The author line is dated 21 December 2025 and the audited source revision is 39 of 3 February 2026. Haobo Ma and Wenlin Zhang prove the identity in version 4, Corollary 2, via Lemma 1. The pinned TrureTuring divisor_formula has the same C.2 conjunct.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3c3b4eacc05cc48dfe52fd27b95791647ed444db24f944590646883d25ec32c2",
+  "repository": "lean4human/L4H-20261208-091259-2438-OEISA391810HannaCommentC2",
+  "reviewer_operation": "site-review-GHFVP0V0hr423PzGk6gMxNy0O_U3Y3ZmLMHUU641xV4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The revision 39 NAME, row-range COMMENT and defining Formula (1) give the bilateral sum, sign of the exponent and inclusive endpoints. The conjectural COMMENT (C.2) asserts T(n,1)=1 for every n≥1. The author line names Paul D. Hanna. The English and Chinese texts and the frozen Lean target represent this complete assertion. The lowest exponent is j for j > 0 and h(h − n − 1) for j = −h < 0. Both tails tend to positive infinity, giving a uniform lower support bound and finite contributions at every degree.",
+  "source_digest": "5eb962a3ae35b6e15ca0e937287420ae6c3288efc9c1a2474b0ed24ba3348dd2",
+  "target_id": "proposition"
+}
