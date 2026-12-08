@@ -24,6 +24,30 @@
           "value": "该恒等式确定每行首个负幂的系数，并指出该系数来自双边和中的哪一项。"
         }
       },
+      "review": {
+        "boundary_cases": "Row n = 1 lies in the statement and its endpoint is k = 1. The j = 0 term vanishes. At j = −(n+1) the summand is −(1 − x^(n+1))⁻¹ and its nonpositive part is the constant −1.",
+        "correspondence": {
+          "conclusion": "The coefficient of x⁻¹ is 1 in every row n ≥ 1.",
+          "correspondence": "The proposition compares the rational coefficient at degree −1 with 1. The original integers agree with their rational embeddings by the finite inverse-variable polynomial in Lemma 1 of Ma and Zhang.",
+          "definitions": "HahnSeries.single j 1 is x to the integer power j. The coefficientwise finsum runs over every integer j and selects exponent −k.",
+          "hypotheses": "The row index ranges over all positive integers. Expansion at zero is formal and uses integer powers in the rational Laurent field.",
+          "reviewer": "site-review-GHFVP0V0hr423PzGk6gMxNy0O_U3Y3ZmLMHUU641xV4",
+          "scope": "This target is the whole C.2 clause. The other COMMENT identities and the row aggregates in Formulas (2)–(6) have their own conclusions.",
+          "source_statement": "Paul D. Hanna, OEIS A391810 revision 39 (3 February 2026), COMMENT (C.2). The NAME and Formula (1) give the Laurent definition. The row-range COMMENT gives the inclusive column interval."
+        },
+        "dependencies": "The lowest exponent is j for j > 0 and h(h − n − 1) for j = −h < 0. Both tails tend to positive infinity, giving a uniform lower support bound and finite contributions at every degree. The inverse-variable polynomial and the inclusive row bound are established in Ma–Zhang version 4, Lemma 1.",
+        "domains": "The row variable is a natural number subject to n ≥ 1. The summation variable and Laurent exponents are integers and coefficients are rational.",
+        "evidence": {
+          "audit_sha256": "6726c0338ee3339e9cc834648ed3e517809094be7546d105c4ade01194bbda37",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3c3b4eacc05cc48dfe52fd27b95791647ed444db24f944590646883d25ec32c2"
+        },
+        "nonvacuity": "The inclusive column bound is at least one in each positive row, including the printed first row [−1, 1].",
+        "preparer": "site-publication-87ddebf85a17618c954785cbbb1851e5799c9124",
+        "reviewer": "site-review-GHFVP0V0hr423PzGk6gMxNy0O_U3Y3ZmLMHUU641xV4",
+        "source_sha256": "5eb962a3ae35b6e15ca0e937287420ae6c3288efc9c1a2474b0ed24ba3348dd2",
+        "target_digest": "d7dac3840cf58516136f7d7dbeeddc67797f36551397fe38ee8e8e6c4a127450"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "87ddebf85a17618c954785cbbb1851e5799c9124",
         "sha256": "5eb962a3ae35b6e15ca0e937287420ae6c3288efc9c1a2474b0ed24ba3348dd2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d7dac3840cf58516136f7d7dbeeddc67797f36551397fe38ee8e8e6c4a127450"
     }
   }
