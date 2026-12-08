@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "S_n(x)=\\sum_{j\\in\\mathbb Z}x^j(1-x^j)^{n+j},\\qquad T(n,k)=[x^{-k}]S_n(x).",
+      "id": "bilateral-summand",
+      "lean_fragment": "HannaA391810C2.monomial j * (1 - HannaA391810C2.monomial j) ^ ((n : ℤ) + j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T(n,k)=[x^{-k}]S_n(x)",
+      "id": "laurent-coefficient",
+      "lean_fragment": "∑ᶠ j : ℤ, (HannaA391810C2.summand n j).coeff (-(k : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T(n,1)=1\\qquad\\text{for every integer }n\\ge1.",
+      "id": "hanna-comment-c2",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → HannaA391810C2.coefficient n 1 = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-87ddebf85a17618c954785cbbb1851e5799c9124",
+  "reading": {
+    "en": {
+      "contribution": "The target asserts that column 1 equals one in every positive row. In the inverse variable y, the only degree-one contribution is y(1−y)^(n−1).",
+      "credit": "Paul D. Hanna posed C.2 in the OEIS entry. The author line is dated 21 December 2025 and the audited source revision is 39 of 3 February 2026. Haobo Ma and Wenlin Zhang prove the identity in version 4, Corollary 2, via Lemma 1. The pinned TrureTuring divisor_formula has the same C.2 conjunct.",
+      "motivation": "A391810 arranges the nonpositive coefficients of a formal bilateral Laurent sum into finite rows. C.2 singles out the coefficient of x⁻¹.",
+      "statement": "For each positive integer $n$, use the formal Laurent expansion at $x=0$ and define\n$$\nS_n(x)=\\sum_{j\\in\\mathbb Z}x^j(1-x^j)^{n+j},\\qquad T(n,k)=[x^{-k}]S_n(x).\n$$\nProve COMMENT (C.2).\n$$\nT(n,1)=1\\qquad\\text{for every integer }n\\ge1.\n$$",
+      "title": "Hanna’s OEIS A391810 conjecture (C.2) on the coefficient of x⁻¹"
+    },
+    "zh": {
+      "contribution": "命题要求每个正整数行的第 1 列都等于 1。令 y=x⁻¹，只有 y(1−y)^(n−1) 对一次项有贡献。",
+      "credit": "Paul D. Hanna 提出 (C.2)。条目作者栏日期为 2025 年 12 月 21 日，本次核对 2026 年 2 月 3 日第 39 版。Haobo Ma 与 Wenlin Zhang 在第 4 版以引理 1 和推论 2 给出书面证明。固定的 TrureTuring 声明 divisor_formula 包含同一恒等式。",
+      "motivation": "A391810 把形式双边 Laurent 和的非正幂系数排成有限行。(C.2) 关注 x⁻¹ 的系数。",
+      "statement": "对每个正整数 $n$，取 $x=0$ 处的形式 Laurent 展开，并定义\n$$\nS_n(x)=\\sum_{j\\in\\mathbb Z}x^j(1-x^j)^{n+j},\\qquad T(n,k)=[x^{-k}]S_n(x).\n$$\n证明评论栏中的 (C.2)。\n$$\nT(n,1)=1\\qquad(n\\in\\mathbb Z,\\ n\\ge1).\n$$",
+      "title": "Hanna 的 OEIS A391810 猜想 (C.2) 关于 x⁻¹ 的系数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-091259-2438-OEISA391810HannaCommentC2",
+  "review_scope": {
+    "boundary_cases": "Row n = 1 lies in the statement and its endpoint is k = 1. The j = 0 term vanishes. At j = −(n+1) the summand is −(1 − x^(n+1))⁻¹ and its nonpositive part is the constant −1.",
+    "correspondence": {
+      "conclusion": "The coefficient of x⁻¹ is 1 in every row n ≥ 1.",
+      "correspondence": "The proposition compares the rational coefficient at degree −1 with 1. The original integers agree with their rational embeddings by the finite inverse-variable polynomial in Lemma 1 of Ma and Zhang.",
+      "definitions": "HahnSeries.single j 1 is x to the integer power j. The coefficientwise finsum runs over every integer j and selects exponent −k.",
+      "hypotheses": "The row index ranges over all positive integers. Expansion at zero is formal and uses integer powers in the rational Laurent field.",
+      "reviewer": "site-review-GHFVP0V0hr423PzGk6gMxNy0O_U3Y3ZmLMHUU641xV4",
+      "scope": "This target is the whole C.2 clause. The other COMMENT identities and the row aggregates in Formulas (2)–(6) have their own conclusions.",
+      "source_statement": "Paul D. Hanna, OEIS A391810 revision 39 (3 February 2026), COMMENT (C.2). The NAME and Formula (1) give the Laurent definition. The row-range COMMENT gives the inclusive column interval."
+    },
+    "dependencies": "The lowest exponent is j for j > 0 and h(h − n − 1) for j = −h < 0. Both tails tend to positive infinity, giving a uniform lower support bound and finite contributions at every degree. The inverse-variable polynomial and the inclusive row bound are established in Ma–Zhang version 4, Lemma 1.",
+    "domains": "The row variable is a natural number subject to n ≥ 1. The summation variable and Laurent exponents are integers and coefficients are rational.",
+    "nonvacuity": "The inclusive column bound is at least one in each positive row, including the printed first row [−1, 1].",
+    "preparer": "site-publication-87ddebf85a17618c954785cbbb1851e5799c9124",
+    "reviewer": "site-review-GHFVP0V0hr423PzGk6gMxNy0O_U3Y3ZmLMHUU641xV4",
+    "source_sha256": "5eb962a3ae35b6e15ca0e937287420ae6c3288efc9c1a2474b0ed24ba3348dd2",
+    "target_digest": "d7dac3840cf58516136f7d7dbeeddc67797f36551397fe38ee8e8e6c4a127450"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A391810, revision 39 (3 February 2026), COMMENT (C.2). The NAME, row-index COMMENT and FORMULA (1) specify the bilateral sum and inclusive row bound.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed COMMENT (C.2). Haobo Ma and Wenlin Zhang give a complete written proof in version 4, Lemma 1 and Corollary 2 (doi:10.5281/zenodo.23885969). TrureTuring’s divisor_formula states the exact coefficient identity for all positive rows. The accompanying Lean proof adapts the summand-order and polynomial-evaluation lemmas from HannaLaurentRowSums and isolates the sole contributing outer index, j = −1.",
+    "revision": "87ddebf85a17618c954785cbbb1851e5799c9124",
+    "sha256": "5eb962a3ae35b6e15ca0e937287420ae6c3288efc9c1a2474b0ed24ba3348dd2"
+  },
+  "source_digest": "5eb962a3ae35b6e15ca0e937287420ae6c3288efc9c1a2474b0ed24ba3348dd2",
+  "sources": {
+    "README.md": {
+      "sha256": "5eb962a3ae35b6e15ca0e937287420ae6c3288efc9c1a2474b0ed24ba3348dd2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.LaurentSeries\nimport Mathlib.RingTheory.HahnSeries.Summable\n\n/-- The Laurent monomial with coefficient one at degree `j`. -/\nnoncomputable def HannaA391810C2.monomial (j : ℤ) : LaurentSeries ℚ :=\n  HahnSeries.single j 1\n\n/-- The literal summand, with integer powers in the formal Laurent field. -/\nnoncomputable def HannaA391810C2.summand (n : ℕ) (j : ℤ) : LaurentSeries ℚ :=\n  HannaA391810C2.monomial j * (1 - HannaA391810C2.monomial j) ^ ((n : ℤ) + j)\n\n/-- The coefficient of `x^(-k)` in the original bilateral Laurent sum at zero.\nFor positive rows the sum has finite support in the summation index at each degree. -/\nnoncomputable def HannaA391810C2.coefficient (n k : ℕ) : ℚ :=\n  ∑ᶠ j : ℤ, (HannaA391810C2.summand n j).coeff (-(k : ℤ))\n\n/-- Paul D. Hanna's OEIS A391810, COMMENT (C.2). -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → HannaA391810C2.coefficient n 1 = 1\n",
+    "state": "preparing",
+    "target_digest": "d7dac3840cf58516136f7d7dbeeddc67797f36551397fe38ee8e8e6c4a127450"
+  },
+  "target_id": "proposition"
+}
